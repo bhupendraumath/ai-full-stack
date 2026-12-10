@@ -1,0 +1,25 @@
+{
+  "name": "multi-document-intelligence-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Upload multiple documents, give an analysis instruction, and get structured, source-traceable comparisons and insights.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
+    "lint": "npm run typecheck",
+    "samples:pdf": "node scripts/generate-sample-pdfs.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,55 @@
+# Multi-Document Intelligence Workbench
+#
+#   docker compose up --build -d     start the app  -> http://localhost:4000
+#   docker compose logs -f app       follow logs
+#   docker compose run --rm test     run the automated tests
+#   docker compose down              stop (data is kept in the "workbench-data" volume)
+#   docker compose down -v           stop and delete the database volume
+
+name: doc-workbench
+
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+    image: doc-workbench:latest
+    container_name: doc-workbench
+    ports:
+      - "4000:4000"
+    # Optional .env (e.g. ANTHROPIC_API_KEY). Never copied into the image.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4000
+      DATABASE_PATH: /app/server/data/workbench.db
+      CORS_ORIGIN: http://localhost:4000
+    volumes:
+      - workbench-data:/app/server/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+  test:
+    build:
+      context: .
+      target: test
+    image: doc-workbench:test
+    profiles: ["test"]
+    environment:
+      NODE_ENV: test
+
+volumes:
+  workbench-data:

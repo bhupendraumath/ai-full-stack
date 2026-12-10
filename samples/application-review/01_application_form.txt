@@ -1,0 +1,33 @@
+NORTHGATE MUNICIPAL LICENSING OFFICE
+GOODS VEHICLE OPERATOR LICENCE RENEWAL APPLICATION FORM
+(SYNTHETIC SAMPLE. Fictional data for testing only.)
+
+APPLICANT DETAILS
+Applicant name: Jonathan Q. Mercer
+Date of birth: 14/02/1981
+Email: j.mercer@mercer-logistics.example
+Phone: +44 7700 900123
+
+BUSINESS DETAILS
+Company name: Mercer Logistics Ltd
+Company number: 08451277
+Registered address: 14 Harbour View Road, Portsmouth, PO1 3AB
+Number of employees: 42
+
+LICENCE DETAILS
+Licence number: TL-2024-55871
+Licence type: Standard National
+Licence expiry date: 30/06/2026
+Number of vehicles: 18
+
+FINANCIAL INFORMATION
+Annual revenue: £1,250,000
+Net profit: £96,400
+Loan amount requested: £150,000
+Financial year end: 31/03/2025
+
+DECLARATION
+I confirm that the information given in this application is true and complete.
+The applicant must notify the licensing office of any change of address within 28 days.
+Application date: 02/09/2025
+Signature: J. Q. Mercer
